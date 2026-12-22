@@ -1,7 +1,7 @@
 interface:
   display_name: "官方媒体字幕"
-  short_description: "将音视频精校为保留原意且时间码准确的 SRT 字幕文件"
-  default_prompt: "Use $official-media-subtitles to turn this audio into a precisely timed, minimally edited SRT subtitle file."
+  short_description: "精校音视频 SRT，交付节目标题、长篇简介和视频人物身份上条点位"
+  default_prompt: "用 $official-media-subtitles 为这条音视频制作 SRT，整理原标题和节目简介，有视频时提取人物身份文字和上条点位。"
 
 policy:
   allow_implicit_invocation: true

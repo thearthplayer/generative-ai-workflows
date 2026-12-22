@@ -1,12 +1,23 @@
 # 官方媒体中文字幕 / Official Media Chinese Subtitles
 
-**当前公开版本 / Current public version: 2.0.0** · 2026-10-24
+**当前公开版本 / Current public version: 3.0.0** · 2026-12-22
 
 查看 [更新记录 / Changelog](CHANGELOG.md)；安装后读取技能文件夹中的 [VERSION](VERSION) 确认本地版本。版本号不保证文件未被本地修改。
 
 把音视频制作、校对为忠实原声、时间码准确的中文 SRT 字幕。按上下文做语义减法，逐处复核“的／地／得”，同时保留原意、立场、有信息量的重复和自我修正，并列出听不清或无法确认的内容。
 
 Create and proofread Chinese SRT subtitles faithful to the original speech and source timeline. Preserve meaning, stance, meaningful repetition and self-correction, and report unresolved uncertainties.
+
+整期交付包含 SRT、标题和多段简介。有视频时还会核对人物身份条及建议上条点位。只需要字幕时请说“只交付 SRT”。
+
+## 安装到 Google Antigravity
+
+将以下提示词粘贴到对话窗口。安装位置参见[官方技能文档](https://antigravity.google/docs/skills/)。
+
+```text
+请从 https://github.com/thearthplayer/generative-ai-workflows 的 main 分支下载并安装 skills/official-media-subtitles 整个目录，记录提交 SHA。仅安装这个技能。
+按当前客户端支持的个人技能目录安装。先检查同名副本及符号链接，有差异时保留原件并报告。核对 VERSION 和 SKILL.md 的版本，检查脚本、参考文件、应用识别状态及转写和视频读帧能力。分别报告结果。
+```
 
 ## 从 GitHub 安装到 WorkBuddy
 
@@ -50,7 +61,7 @@ cd generative-ai-workflows
 - 从媒体生成字幕需要宿主具备音视频读取、本地转写、时间戳及复听能力。缺少这些能力时，应明确报告限制；不自动将素材发送给外部转写服务。
 - 校验脚本需要 Python 3；使用 `--media` 检查媒体时长还需要 FFmpeg 提供的 `ffprobe`。
 - `agents/openai.yaml` 是可选的 Codex 界面信息，不是 WorkBuddy 工具能力的来源。
-- 本技能默认字幕正文不含中英文逗号、句号，这是此编辑流程的约定，不是所有媒体通用的字幕标准。
+- 默认去掉用作句读的逗号和句号。原片已核实的内部符号可按条保留，例如在校验命令后加 `--source-form 80=2.8万处`。
 
 ```bash
 python3 scripts/validate_srt.py example.srt --forbid-commas-periods
@@ -69,7 +80,7 @@ Clone this public repository and install only `skills/official-media-subtitles` 
 
 ## 版本与更新 / Versions and updates
 
-当前公开版为 **2.0.0**。这是一次主版本升级：默认编辑流程新增全量语义减法、中文语法与规范用字门槛，并加强定稿权威与跨版本对齐规则。1.x 使用者应先阅读 CHANGELOG、比较本地修改并保留旧版，再完整更新技能目录。先前下载的无版本文件按“未标记版本”处理，不能仅凭没有 VERSION 判断内容过旧；先比较文件。WorkBuddy 是否在界面显示版本取决于应用支持，本包不依赖该显示功能。
+当前公开版为 **3.0.0**。默认复核和整期交付规则已变化。升级前请阅读更新记录并备份本地修改。先前下载的无版本文件按“未标记版本”处理，不能仅凭没有 VERSION 判断内容过旧；先比较文件。WorkBuddy 是否在界面显示版本取决于应用支持，本包不依赖该显示功能。
 
 版本使用“主版本.次版本.修订号”：
 - 修订号（如 1.0.1）：兼容的错误修复、小幅提示词或说明优化。

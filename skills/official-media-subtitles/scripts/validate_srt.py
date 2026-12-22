@@ -50,7 +50,16 @@ def main() -> int:
         action="store_true",
         help="reject Chinese or ASCII commas and full stops in cue text",
     )
+    parser.add_argument("--source-form", action="append", default=[], metavar="CUE=TOKEN",
+                        help="preserve a verified on-screen form in one numbered cue")
     args = parser.parse_args()
+    forms: dict[int, list[str]] = {}
+    for spec in args.source_form:
+        key, _, token = spec.partition("=")
+        if (not args.forbid_commas_periods or not re.fullmatch(r"[1-9][0-9]*", key)
+                or not re.fullmatch(r"[^，。, .\s]+(?:[,.][^，。, .\s]+)+", token)):
+            parser.error("use --forbid-commas-periods and --source-form CUE=TOKEN with internal marks")
+        forms.setdefault(int(key), []).append(token)
 
     text = args.srt.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
     blocks = text.strip().split("\n\n") if text.strip() else []
@@ -80,7 +89,12 @@ def main() -> int:
         if not cue_text:
             errors.append(f"cue {number}: empty text")
         if args.forbid_commas_periods:
-            found = sorted(set(cue_text) & set("，。,."))
+            checked = cue_text
+            for token in forms.pop(number, []):
+                if token not in checked:
+                    errors.append(f"cue {number}: source form missing: {token}")
+                checked = checked.replace(token, " ", 1)
+            found = sorted(set(checked) & set("，。,."))
             if found:
                 errors.append(
                     f"cue {number}: contains forbidden comma or period: {''.join(found)}"
@@ -89,6 +103,8 @@ def main() -> int:
             warnings.append(f"cue {number}: line exceeds {args.max_chars} characters")
         previous_end = end
 
+    for number in forms:
+        errors.append(f"source form references missing cue {number}")
     if not blocks:
         errors.append("no subtitle blocks found")
 
